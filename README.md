@@ -1,2 +1,2 @@
 # FITIVITY
-A Personalized Fitness Part
+A Personalized Fitness Path
