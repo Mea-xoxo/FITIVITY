@@ -1,0 +1,156 @@
+{% load static %}
+<link rel = "stylesheet" href = "{% static 'users/dashboard.css' %}">
+
+<div class = "dashboard-header">
+<div>
+    <h1>Welcome back, {{ request.user.username }}!</h1>
+    <p>Your FitPath journey is taking shape.</p>
+</div>
+<hr>
+
+<body>
+<details class = "profile-dropdown">
+<summary>My Profile </summary>
+    <div class = "profile-menu">
+        <p><strong>Goal:</strong> {{ profile.fitness_goal }}</p>
+        <p><strong>Fitness Level:</strong> {{ profile.fitness_level }}</p>
+        <p><strong>Workout Location:</strong> {{ profile.workout_location }}</p>
+
+        <a href = "{% url 'edit_preferences' %}">
+            Change Preferences
+        </a>
+
+    </div>
+</details>
+</div>
+<br>
+    {% if messages %}
+        {% for message in messages %}
+            <div class = "message">{{message}}</div>
+        {% endfor %}
+    {% endif %}
+
+<hr>
+    
+<h2>Today's Path</h2>
+<div class = "todays-path">
+    {% for task in today_tasks %}
+        <div class = "workout-card">
+            <h3>{{task.activity.name }}</h3>
+            
+            <p>Duration:{{task.activity.duration_minutes}}minutes</p>
+            
+            <p>Preview</p>
+            <ul>
+                {% for item in task.activity.workout_exercises.all|slice:":3" %}
+                <li>{{ item.video_exercise.exercise.name }} </li>
+                {% empty %}
+                    <li>No exercises added yet</li>
+                {% endfor %}
+
+            </ul>
+
+            {% if task.is_completed %}
+                <p>Completed</p>
+            {% else %}
+                <p>Not completed </p>
+            {% endif %}
+   
+        <a href = "{% url 'Workout_Session' task.activity.id %}">
+            Start Workout 
+        </a>
+
+        </div>
+    {% empty %}
+        <p> No workouts scheduled for today yet.</p>
+    {% endfor %}
+
+
+ </div>
+
+<hr>
+
+
+<section class = "progress-dashboard">
+<!--Daily Goals-->
+<div class= 'daily-progress'>
+    <h2> Today's Progress </h2>
+
+    {% if daily_target > 0 %}
+        <div class = "daily-progress-info">
+            <h3>{{daily_completed }} / {{daily_target}} </h2>
+                <p>Workouts completed </p>
+        </div>
+        <progress value = "{{daily_completed}}" max = "{{daily_target}}">
+        </progress>
+
+        {% if daily_completed >= daily_target %}
+            <p> Daily goal achieved! Keep it up! </p>
+        {% else %}
+            <p>{{daily_remaining }}Workouts remaining </p>
+        {% endif %}  
+    {% else %}
+        <p> No workouts assigned for today yet.</p>
+    {% endif %}
+</div>
+
+<div class = "activity-summary">
+    <div class = "summary-card">
+    <h3>This Week </h3>
+    <h2>{{weekly_workouts}}</h2>
+    <p>Workout Completed </p>
+    <p>{{weekly_minutes }} minutes </p>
+</div>
+
+<div class = "summary-card">
+    <h3>This Month </h3>
+
+    <h2>{{monthly_workouts }}</h2>
+    <p> Workout Completed </p>
+    <p>{{monthly_minutes}} minutes</p>
+    <p>{{active_days }} active days </p>
+</div>
+
+<div class = 'recent-progress'>
+    <h3>Recently Completed</h3>
+
+    {% for task in recent_workouts %}
+        <div class = 'recent-workouts'>
+            <p><strong>{{task.activity.name}}</strong></p>
+            <p> {{ task.scheduled_date|date:"M d,Y"}} </p>
+
+        </div>
+    {% empty %}
+        <p>No workouts completed yet </p>
+    {% endfor %}
+
+</div>
+</section>
+
+<section class = "workout-section">
+    <h2>Recommended Workouts</h2>
+
+    {% for activity in recommended_workouts %}
+    <div class = "workout-card">
+        <h3>{{activity.name}}</h3>
+        <p>{{activity.description}}</p>
+        <p>Difficulty: {{activity.difficulty}}</p>
+        <p>Location: {{activity.location}}</p>
+        <p>Duration: {{activity.duration_minutes }}minutes </p>
+
+    </div>
+   {%empty%}
+   <p>No additional workouts match what you prefer currently</p>
+   {%endfor%}
+
+
+</section>
+
+
+<form method = 'post' action = "{% url 'logout' %}">
+    {% csrf_token %}
+    <button type= 'submit'>Logout</button>
+
+</form>
+
+</body>

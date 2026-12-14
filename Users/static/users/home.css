@@ -1,0 +1,52 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #298a46, #263746);
+    color: rgb(142, 182, 235);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+}
+
+
+.welcome-container {
+    padding: 40px 25px;
+}
+
+.logo {
+    font-size: 52px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    color: #a8ff60;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #e4ecf3;
+    margin-bottom: 35px;
+        }
+
+.login-button {
+    display: inline-block;
+    padding: 14px 45px;
+    background: #a8ff60;
+    color: #101820;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #8de645;
+    transform: translateY(-2px);
+}

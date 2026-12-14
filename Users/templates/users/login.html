@@ -1,0 +1,14 @@
+<h1>Welcome Back To FitPath</h1>
+
+<form method = "POST">
+    {% csrf_token %}
+
+    {{form.as_p}}
+
+    <button type = "submit">Log In </button>
+</form>
+
+<p> Dont have an Account?
+    <a href = "{% url 'register' %}">Create One </a>
+
+</p>

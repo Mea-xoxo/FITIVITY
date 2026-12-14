@@ -1,0 +1,70 @@
+{%load static %}
+<link rel = "stylesheet" href = "{% static 'users/onboarding.css' %}">
+
+<h1>Welcome To FitPath</h1>
+
+<p>Lets build your Fitness Journey</p>
+
+<form method="POST">
+    {% csrf_token %}
+{% if request.GET.step == "4"%}
+    <div class = "age-section">
+        <h2> How old are You</h2>
+        <input type = "hidden" name = "age" id = 'age-input' value = "25">
+        <div class = "age-window">
+            <div id = "age-above">24</div>
+            <div id = "age-selected">25</div>
+            <div id = "age-below">26</div>
+    </div>
+    
+
+<div class="profile-field">
+    <label for="{{ form.sex.id_for_label }}">Gender</label>
+    {{ form.sex }}
+</div>
+
+<div class="profile-field">
+    <label for="{{ form.weight.id_for_label }}">Weight (kg)</label>
+    {{ form.weight }}
+</div>
+
+{% else %}
+    {{ form }}
+{% endif %}
+
+<button type = "submit">Continue</button>
+    
+
+</form>
+<script>
+    let age = 25;
+
+    const ageInput = document.getElementById("age-input");
+    const ageAbove = document.getElementById("age-above");
+    const ageSelected = document.getElementById("age-selected");
+    const ageBelow = document.getElementById("age-below");
+
+    function updateAge() {
+        ageAbove.textContent = age - 1;
+        ageSelected.textContent = age;
+        ageBelow.textContent = age + 1;
+        ageInput.value = age;
+    }
+
+    ageAbove.addEventListener("click", function () {
+        if (age > 13) {
+            age--;
+            updateAge();
+        }
+    });
+
+    ageBelow.addEventListener("click", function () {
+        if (age < 100) {
+            age++;
+            updateAge();
+        }
+    });
+
+    updateAge();
+</script>
+

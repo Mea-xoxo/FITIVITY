@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+fitpath_env/
+fitpath_env_old
+
+# Django
+db.sqlite3
+staticfiles/
+
+# Uploaded videos and media
+media/
+
+# Secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+#Frames
+extracted_frames/
+
+#videos
+workout_videos/
+
+# VS Code
+.vscode/

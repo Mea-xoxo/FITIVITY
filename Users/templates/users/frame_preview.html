@@ -1,0 +1,87 @@
+<!Doctype html>
+<html lang = "en">
+<head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+    <title> Frame Preview | FITIVITY </title> 
+</head>
+<body>
+    
+    <a href = "{% url 'admin:Users_workoutvideo_changelist' %}">
+        Back to Workout Videos
+    </a>
+
+    <h1>Fitivity-Frame Review </h1>
+   
+    <h2>{{video.title}}</h2>
+    <p>Analysis Status:{{status}}</p>
+    <p>Select the frames you want to analyse</p>
+
+    <form method = "POST">
+        {% csrf_token %}
+        <div class = "frame-gallery">
+            {% for frame in frames %}
+            <div class = "frame-card">
+                <img
+                    src = "{% url 'frame_image' video.id frame.name %}"
+                    alt= "Workout frame"
+                    width = "300" >
+
+                <label>
+                    <input 
+                        type = "checkbox"
+                        name = "selected_frames"
+                        value = "{{frame.name}}">
+                        Select this
+                </label>
+
+            </div>
+        {% empty %}
+            <p> No extracted frames found </p>
+        {% endfor%}
+        </div>
+
+        <button type = "submit">
+            Analyse selected frames with Gemini
+        </button>
+
+
+    </form>
+        {% if error %}
+            <p style = "color :red;">{{error}}</p>
+        {% endif %}
+
+        {% if status == 'Completed' %}
+            <h2>Review Gemini Analysis </h2>
+            
+            <form method = "POST">
+                {% csrf_token %}
+                <textarea
+                    name = "edited_analysis"
+                    rows = "15"
+                    cols = "80">{{analysis}}</textarea>
+
+                    
+                <br><br>
+
+                <button type = "submit" name = 'action' value = "save_analysis">
+                    Save Edited Analysis
+                </button>
+            </form>
+
+            <br>
+            <form method = "POST" action = "{% url 'approve_exercise' video.id %}">
+                {%csrf_token%}
+                <button type = "submit">
+                    Approve Exercise
+                </button>
+            </form>
+
+        {% endif %}
+    
+
+
+</body>
+
+
+</html>

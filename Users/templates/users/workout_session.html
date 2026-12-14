@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang= "en">
+<head>
+    <meta charset ="UTF-8">
+    
+    <title>{{activity.name}}-Fitivity Session</title>
+    <link rel = "stylesheet" href = "{% static 'users/workout_session.css' %}">
+    
+ </head>
+
+ <body>
+
+    <a href = "{% url 'dashboard' %}">Back To Dashboard</a>
+
+    <h1>{{activity.name}}</h1>
+
+    <div>
+        <span class = 'badge'>Category:{{activity.category}}</span>
+        <span class = 'badge'>Difficulty:{{activity.difficulty}}</span>
+        <span class = 'badge'>Location:{{activity.location}}</span>
+        <span class = 'badge'>Target Duration:{{activity.duration_minutes}}mins</span>
+
+    </div>
+<hr>
+
+<h3>Exercise Instruction</h3>
+<p>{{activity.description}}</p>
+{% if activity.embed_url %}
+    <div class = "video-container">
+        <iframe 
+            src="{{ task.activity.embed_url }}"
+            title="{{ task.activity.name }} demonstration"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+
+
+    </div>
+{% endif %}
+
+
+<hr>
+
+<h2>Exercises In this Workout </h2>  
+ {% for item in exercise_items %}
+
+        <div class="exercise-card"> 
+
+            <h3>
+                {{ item.order }}.
+                {{ item.video_exercise.exercise.name }}
+            </h3>
+
+            <p>
+                {{ item.video_exercise.exercise.instructions|linebreaks }}
+            </p>
+
+            {% if item.video_exercise.exercise.weight_progression_advice %}
+                <p>
+                    <strong> Weight Progression Advice </strong>
+                    {{ item.video_exercise.exercise.weight_progression_advice }}
+                </p>
+
+            {% endif %}
+            
+            <div class="video-container">
+
+                {% if item.uploaded_video_url %}
+
+                    <video controls>
+                        <source src="{{ item.uploaded_video_url }}">
+                        Your browser does not support video playback.
+                    </video>
+
+                {% elif item.video_embed_url %}
+
+                    <iframe
+                        src="{{ item.video_embed_url }}"
+                        title="{{ item.video_exercise.exercise.name }} demonstration"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+
+                {% else %}
+
+                    <p>No demonstration video available for this exercise.</p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="exercise-details">
+
+                <p>
+                    <strong>Equipment:</strong>
+                    {{ item.video_exercise.exercise.equipment|default:"No equipment required" }}
+                </p>
+
+                <p>
+                    <strong>Sets:</strong>
+                    {{ item.suggested_sets }}
+                </p>
+
+                <p>
+                    <strong>Reps:</strong>
+                    {{ item.suggested_reps }}
+                </p>
+
+                <p>
+                    <strong>Rest:</strong>
+                    {{ item.rest_seconds }} seconds
+                </p>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No exercises have been added to this workout yet.</p>
+
+    {% endfor %}
+
+
+    <hr>
+
+    {% if task.is_completed %}
+
+        <div class="completed-banner">
+            Workout Completed Today!
+        </div>
+
+    {% else %}
+
+        <form
+            method="post"
+            action="{% url 'complete_workout' activity.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn-complete">
+                Finish & Mark Complete
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    </body>
+    </html>
