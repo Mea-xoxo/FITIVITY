@@ -1,9 +1,46 @@
-<h1>Create Your FitPath Account</h1>
+{% load static %}
 
-<form method = "POST">
-    {% csrf_token %}
-    {{form.as_p}}
+<!Doctype html>
+<html lang = "eng">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+    <title>Create Account | Fitivity </title>
+    <link rel = "stylesheet" href = "{% static 'users/register.css' %}">
 
-<button type = "submit">Create Account</button>
+</head>
 
-</form>
+<body>
+    <main class = "register-container">
+        <div class = "register-card">
+            <div class = "brand">
+                <h1> FITIVITY | FITPATH</h1>
+            </div>
+
+            <div class = "register-heading">
+                <h2> Create Your Account </h2>
+                <p> Get Ready To Join Us </p>
+            </div>
+
+            <form method = "POST">
+                {% csrf_token %}
+                {{form.as_p}}
+
+                <button type = "submit"> Create Account </button>
+
+            </form>
+
+            <p class = "login-link">
+                Already with an account?
+                <a href = "{% url 'login' %}"> Log in </a>
+            </p>
+
+
+        </div>
+
+
+    </main>
+
+</body>
+
+</html>

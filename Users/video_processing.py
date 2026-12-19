@@ -26,14 +26,14 @@ def extract_video_frames(workout_video):
     
     output_pattern = os.path.join(
         output_folder,
-        'frame_%03d.jpg'
+        'frame_%03d.png'
         
     )
     
     command = [
         r'C:\Users\Mea-B\Downloads\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe',
         '-i',video_path,
-        '-vf','fps=0.5',
+        '-vf','fps= 0.5',
         '-y',
         '-ss',str(start_time),
         '-t',str(duration),
@@ -59,7 +59,7 @@ def get_video_frames(workout_video):
     frames = []
     
     for filename in sorted(os.listdir(output_folder)):
-        if filename.lower().endswith('.jpg'):
+        if filename.lower().endswith(('.jpg', '.png')):
             frame_path = os.path.join(
                 output_folder,
                 filename

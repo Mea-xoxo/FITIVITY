@@ -1,17 +1,33 @@
 {% load static %}
 <link rel = "stylesheet" href = "{% static 'users/dashboard.css' %}">
 
-<div class = "dashboard-header">
+
+
+<body>
+<div class = "dashboard-container">
+    <div class = "dashboard-header">
 <div>
     <h1>Welcome back, {{ request.user.username }}!</h1>
     <p>Your FitPath journey is taking shape.</p>
 </div>
-<hr>
 
-<body>
+
 <details class = "profile-dropdown">
-<summary>My Profile </summary>
+<summary>
+    <span class = "profile-icon">
+        <i class = "fa-solid fa-user"></i>
+    </span>
+    
+    <span class = "profile-label">
+        <strong>My Profile</strong>
+        <small> View Preferences</small>
+    </span>
+
+    <span class = "profile-arrow"> = </span>
+</summary>
+
     <div class = "profile-menu">
+        <h3> Your Current Profile</h3>
         <p><strong>Goal:</strong> {{ profile.fitness_goal }}</p>
         <p><strong>Fitness Level:</strong> {{ profile.fitness_level }}</p>
         <p><strong>Workout Location:</strong> {{ profile.workout_location }}</p>
@@ -23,7 +39,9 @@
     </div>
 </details>
 </div>
-<br>
+
+
+
     {% if messages %}
         {% for message in messages %}
             <div class = "message">{{message}}</div>
@@ -70,12 +88,14 @@
 
 <hr>
 
+<!--Daily Goals-->
 
 <section class = "progress-dashboard">
-<!--Daily Goals-->
-<div class= 'daily-progress'>
-    <h2> Today's Progress </h2>
+    <details class = "daily-progress-dropdown">
 
+    <summary> Today's Progress </summary>
+
+    <div class = "daily-progress-content">
     {% if daily_target > 0 %}
         <div class = "daily-progress-info">
             <h3>{{daily_completed }} / {{daily_target}} </h2>
@@ -127,9 +147,9 @@
 </div>
 </section>
 
-<section class = "workout-section">
-    <h2>Recommended Workouts</h2>
-
+<details class = "recommended-dropdown">
+    <summary> Recommended Workouts </summary>
+    <section class = "workout-section">
     {% for activity in recommended_workouts %}
     <div class = "workout-card">
         <h3>{{activity.name}}</h3>
@@ -142,11 +162,12 @@
    {%empty%}
    <p>No additional workouts match what you prefer currently</p>
    {%endfor%}
+    </section>
+</details>
 
+</div>
 
-</section>
-
-
+</div>
 <form method = 'post' action = "{% url 'logout' %}">
     {% csrf_token %}
     <button type= 'submit'>Logout</button>

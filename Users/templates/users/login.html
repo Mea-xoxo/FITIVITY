@@ -1,14 +1,52 @@
-<h1>Welcome Back To FitPath</h1>
 
-<form method = "POST">
-    {% csrf_token %}
+{% load static %}
 
-    {{form.as_p}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <button type = "submit">Log In </button>
-</form>
+    <title>Login | FITIVITY</title>
 
-<p> Dont have an Account?
-    <a href = "{% url 'register' %}">Create One </a>
+    <link rel="stylesheet" href="{% static 'users/login.css' %}">
+</head>
 
-</p>
+<body>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <h2>Welcome Back</h2>
+                <p>Continue your fitness journey.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="success-toast">
+                        ✓ {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Log In</button>
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create One</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

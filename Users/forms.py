@@ -13,9 +13,9 @@ class UserProfileForm(forms.ModelForm):
     fitness_goal = forms.ChoiceField(
         choices = [
             ('healthier','Feel healthier'),
-            ('stronger','Get stronger'),
-            ('transform','Transform my body'),
-            ('fitness','Improve my fitness'),
+            ('stronger','Get Stronger'),
+            ('transform','Transform my ody'),
+            ('fitness','Improve my Fitness'),
             ('PhysioTherapy','Improve Mobility & Recovery'),
             ('Yoga','Yoga'),
             
@@ -34,9 +34,9 @@ class UserProfileForm(forms.ModelForm):
     
     fitness_level = forms.ChoiceField(
         choices = [
-            ('EASY','Easy & Steady'),
-            ('Moderate',"Moderate Challenge"),
-            ('push',"Push Me"),
+            ('Easy','Easy'),
+            ('Intermediate',"Intermediate"),
+            ('Hard',"Hard"),
         ],
         widget = forms.RadioSelect
     )
@@ -56,27 +56,27 @@ class UserProfileForm(forms.ModelForm):
 class PreferenceForm(forms.ModelForm):
     fitness_level = forms.ChoiceField(
         choices = [
-            ('Easy',"Easy & Steady"),
-            ('Moderate',"Moderate Challenge"),
-            ('push',"Push Me"),
+            ('Easy',"Easy"),
+            ('Intermediate',"Intermediate"),
+            ('Hard',"Hard"),
         ]
     )
-    workout_location = forms.ChoiceField(choices = [
-        ('home','Home'),
-        ('gym',"Gym"),
-        ('outdoors',"Outdoors"),
-    ])
     
     fitness_goal = forms.ChoiceField(choices = [
         ('healthier','Feel healthier'),
-        ('stronger','Get stronger'),
+        ('stronger','Get Stronger'),
         ('transform','Transform my body'),
-        ('fitness','Improve my fitness'),
+        ('fitness','Improve my Fitness'),
         ('PhysioTherapy','Improve Mobility & Recovery'),
         ('Yoga','Yoga'),
                     
     ])
     
+    workout_location = forms.ChoiceField(choices = [
+        ('home','Home'),
+        ('gym',"Gym"),
+        ('outdoors',"Outdoors"),
+    ])
     class Meta:
         model = UserProfile
         fields = ['fitness_level','workout_location','fitness_goal']

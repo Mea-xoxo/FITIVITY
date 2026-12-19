@@ -1,0 +1,176 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f4;
+    color: #202820;
+    min-height: 100vh;
+}
+
+/* Main container */
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Registration card */
+.register-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* FITIVITY branding */
+.brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand h1 {
+    color: #075c38;
+    font-size: 32px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.brand p {
+    color: #72917c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+}
+
+
+/* Registration heading */
+.register-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-heading h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #202820;
+}
+
+.register-heading p {
+    color: #718078;
+    font-size: 14px;
+}
+
+/* Form spacing */
+.register-card form p {
+    margin-bottom: 22px;
+}
+
+.register-card form label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #202820;
+}
+
+/* Input fields */
+.register-card form input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d6e0d8;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.register-card form input:focus {
+    border-color: #075c38;
+    box-shadow: 0 0 0 3px rgba(7, 92, 56, 0.08);
+}
+
+/* Django password instructions */
+.register-card form .helptext,
+.register-card form ul {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.register-card form ul {
+    padding-left: 20px;
+}
+
+/* Create account button */
+.register-card form button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #075c38;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-card form button:hover {
+    background: #06482d;
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #718078;
+}
+
+.login-link a {
+    color: #075c38;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+.register-container {
+     padding: 20px 15px;
+}
+
+.register-card {
+    padding: 25px 20px;
+}
+
+.brand h1 {
+    font-size: 27px;
+    }
+
+.register-heading h2 {
+    font-size: 22px;
+    }
+}
+
+/* Password requirements - hidden by default */
+.register-card form .helptext,
+.register-card form ul {
+    display: none;
+}
+
+/* Show requirements when password field is active */
+.register-card form .password-active + ul,
+.register-card form .password-active ~ ul {
+    display: block;
+}

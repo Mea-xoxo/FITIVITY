@@ -12,17 +12,17 @@ urlpatterns = [
     path('workout/<int:activity_id>/complete/',views.complete_workout,name = "complete_workout"),
     path('logout/',views.logout_view,name = 'logout'),
     path(
-        'workout-video/<int:video_id>/frames/',
+        'workout_videos/<int:video_id>/frames/',
         views.frame_preview,name = "frame_preview"
          
          ),
     path(
-        'workout-video/<int:video_id>/frames/<str:filename>/',
+        'workout_videos/<int:video_id>/frames/<str:filename>/',
         views.frame_image,
         name = 'frame_image'
     ),
     path(
-        'workout-video/<int:video_id>/approve/',
+        'workout-videos/<int:video_id>/approve/',
         views.approve_exercise,
         name = "approve_exercise"
     )

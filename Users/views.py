@@ -101,6 +101,9 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request,user)
+            
+            messages.success(request,"Account Successfully Created! Welcom TO Fitivity.")
+            
             return redirect('login')
     
     else:
@@ -159,34 +162,34 @@ def dashboard(request):
         activity.embed_url = get_youtube_embed_url(activity.video_url)
 
     difficulty_map = {
-        'easy': 'Easy',
-        'easy & steady': 'Easy',
-        'moderate': 'Moderate',
-        'moderate challenge': 'Moderate',
-        'push': 'Hard',
-        'push me': 'Hard',
+        'Easy': 'Easy',
+        'Intermediate': 'Intermediate',
+        'Hard': 'Hard',
+       
     }
 
     goal_map = {
-        'stronger': ['Strength'],
+        'stronger': ['Strength','Get Stronger'],
         'fitness': ['General Fitness', 'Cardio'],
         'healthier': ['General Fitness', 'Cardio'],
         'transform': ['Strength', 'General Fitness', 'Cardio'],
         'yoga': ['Yoga'],
         'physiotherapy': ['PhysioTherapy', 'Mobility', 'Recovery'],
+        'strength': ['Strength'],
     }
 
     location_synonyms = {
         'outdoors': ['outdoors', 'outside', 'outdoor'],
-        'outside': ['outdoors', 'outside', 'outdoor'],
-        'home': ['home', 'indoor', 'indoors'],
-        'gym': ['gym', 'fitness center'],
+        'outside': ['outdoors','Outside', 'outside', 'outdoor'],
+        'home': ['home','Home', 'indoor', 'indoors'],
+        'gym': ['gym', 'Gym','fitness center'],
     }
 
     fitness_level = profile.fitness_level.strip().lower()
-    workout_location = profile.workout_location.strip().lower()
     fitness_goal = profile.fitness_goal.strip().lower()
-
+    workout_location = profile.workout_location.strip().lower()
+    
+    
     difficulty = difficulty_map.get(fitness_level)
     target_categories = goal_map.get(
         fitness_goal, [profile.fitness_goal]
@@ -234,10 +237,7 @@ def dashboard(request):
     recommended_workouts = activities.exclude(
         id__in = today_tasks.values_list('activity_id',flat = True)
     )[:3]
-    print("Matching workouts:", activities.count())
-    print("Today's workouts:", today_tasks.count())
-    print("Recommended workouts:", recommended_workouts.count())
-        
+
     daily_target = today_tasks.count()
         
     daily_completed = today_tasks.filter(
@@ -353,6 +353,7 @@ def workout_session(request,activity_id):
         'video_exercise__video',
         'video_exercise__exercise'
     ).order_by('order')
+    
     
     for item in exercise_items:
         video =item.video_exercise.video

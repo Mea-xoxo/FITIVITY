@@ -21,9 +21,40 @@ class UserProfile(models.Model):
 class Fitivity(models.Model):
     name = models.CharField(max_length = 100)
     description = models.TextField()
-    category = models.CharField(max_length = 50)
-    difficulty = models.CharField(max_length = 20)
-    location = models.CharField(max_length = 20)
+    category_choices = [
+        ('Strength', 'Strength'),
+        ('General Fitness', 'General Fitness'),
+        ('Cardio', 'Cardio'),
+        ('Yoga', 'Yoga'),
+        ('Mobility', 'Mobility'),
+        ('Recovery', 'Recovery'),
+]
+
+    category = models.CharField(
+        max_length = 50,
+        choices = category_choices
+     )
+    
+    difficulty_choices = [
+        ('Easy', 'Easy'),
+        ('Intermediate', 'Intermediate'),
+        ('Hard', 'Hard'),
+          
+    ]
+    difficulty = models.CharField(
+        max_length = 20,
+        choices = difficulty_choices
+        )
+    
+    location_choices = [
+        ('Home','Home'),
+        ('Gym','Gym'),
+        ('Outdoors','Outdoors'),
+    ]
+    location = models.CharField(
+        max_length = 20,
+        choices = location_choices,
+        )
     duration_minutes = models.PositiveIntegerField()
     video_url = models.URLField(blank = True)
     
@@ -31,12 +62,11 @@ class Fitivity(models.Model):
         return self.name
     
 
-    
 class WorkoutVideo(models.Model):
     title = models.CharField(max_length = 150)
     video_url =models.URLField(blank =True)
     video_file = models.FileField(
-        upload_to = 'workout_videos/',
+        upload_to = '',
         blank = True
     )
     start_time = models.FloatField(default = 0)
@@ -90,7 +120,9 @@ class VideoExercise(models.Model):
     exercise = models.ForeignKey(
         Exercise,
         on_delete=models.CASCADE,
-        related_name='video_exercises'
+        related_name='video_exercises',
+        null = True,
+        blank = True
     )
     order = models.PositiveIntegerField(default=1)
     suggested_sets = models.PositiveIntegerField(default=3)
@@ -98,6 +130,7 @@ class VideoExercise(models.Model):
     rest_seconds = models.PositiveIntegerField(default=60)
 
     def __str__(self):
+        exercise_name = self.exercise.name if self.exercise else "No exercise assigned"
         return f"{self.video.title} - {self.exercise.name}"
 
 
@@ -132,6 +165,7 @@ class WorkoutTask(models.Model):
     
     def __str__(self):
         return f"{self.user} - {self.activity}"
+
 
 
 

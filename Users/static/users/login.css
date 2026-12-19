@@ -1,0 +1,164 @@
+/* General styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f4;
+    color: #202820;
+    min-height: 100vh;
+}
+
+/* Main container */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Login card */
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* Heading */
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-heading h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.login-heading p {
+    color: #718078;
+    font-size: 14px;
+}
+
+.success-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #075c38;
+    color: white;
+    padding: 16px 22px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    z-index: 1000;
+    animation: toastAppear 0.4s ease, toastDisappear 0.5s ease 3.5s forwards;
+}
+
+.success-toast span {
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-15px);
+        visibility: hidden;
+    }
+}
+
+
+/* Login form spacing */
+.login-card form {
+    margin-top: 25px;
+}
+
+.login-card form p {
+    margin-bottom: 24px;
+}
+
+.login-card form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #202820;
+}
+
+/* Input fields */
+.login-card form input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: 1px solid #d6e0d8;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-card form input:focus {
+    border-color: #075c38;
+    box-shadow: 0 0 0 3px rgba(7, 92, 56, 0.08);
+}
+
+/* Login button */
+.login-card form button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #075c38;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card form button:hover {
+    background: #06482d;
+}
+
+/* Create account link */
+.register-link {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #718078;
+}
+
+.register-link a {
+    color: #075c38;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .login-container {
+        padding: 20px 15px;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+    }
+}
